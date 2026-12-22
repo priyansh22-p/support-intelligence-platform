@@ -27,3 +27,7 @@ nodemon	Automatic server restart
 - services: Business logic and AI integration.
 - config: Database and external service configuration.
 - utils: Reusable helper functions.
+
+
+npm install mongoose dotenv jsonwebtoken
+npm install bcryptjs
