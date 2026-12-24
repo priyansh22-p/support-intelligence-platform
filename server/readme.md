@@ -1,4 +1,6 @@
 
+npm run dev
+
 npm install express mongoose dotenv cors
 npm install bcryptjs jsonwebtoken
 npm install express-validator multer
@@ -31,3 +33,12 @@ nodemon	Automatic server restart
 
 npm install mongoose dotenv jsonwebtoken
 npm install bcryptjs
+
+
+
+Method	Endpoint	Purpose
+POST	/api/tickets	Create ticket
+GET	/api/tickets	Get user's tickets
+GET	/api/tickets/:id	Get one ticket
+PUT	/api/tickets/:id	Update ticket
+DELETE	/api/tickets/:id	Delete ticket
