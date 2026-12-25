@@ -5,10 +5,17 @@ import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import ticketRoutes from "./routes/ticketRoutes.js";
+import cors from "cors";
+import helmet from "helmet";
 
 dotenv.config();
 
 const app = express();
+app.use(helmet());
+
+app.use(cors({
+  origin: "http://localhost:5173"
+}));
 
 app.use(express.json());
 

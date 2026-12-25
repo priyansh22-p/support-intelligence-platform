@@ -1,9 +1,11 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
 
 import { AuthProvider } from "./context/AuthContext";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import Navbar from "./components/Navbar";
+
 import Dashboard from "./pages/Dashboard";
 import CreateTicket from "./pages/CreateTicket";
 import Login from "./pages/Login";
@@ -13,9 +15,6 @@ function App() {
     return (
         <AuthProvider>
             <BrowserRouter>
-
-                <Navbar />
-
                 <Routes>
 
                     {/* Default Route */}
@@ -31,18 +30,26 @@ function App() {
                     {/* Protected Routes */}
                     <Route element={<ProtectedRoute />}>
                         <Route
-                            path="/dashboard"
-                            element={<Dashboard />}
-                        />
+                            element={
+                                <>
+                                    <Navbar />
+                                    <Outlet />
+                                </>
+                            }
+                        >
+                            <Route
+                                path="/dashboard"
+                                element={<Dashboard />}
+                            />
 
-                        <Route
-                            path="/create-ticket"
-                            element={<CreateTicket />}
-                        />
+                            <Route
+                                path="/create-ticket"
+                                element={<CreateTicket />}
+                            />
+                        </Route>
                     </Route>
 
                 </Routes>
-
             </BrowserRouter>
         </AuthProvider>
     );
