@@ -6,6 +6,7 @@ import {
   getTickets,
   getTicketById,
   updateTicket,
+  updateTicketStatus,
   deleteTicket,
 } from "../controllers/ticketController.js";
 
@@ -21,6 +22,10 @@ router.post("/", createTicket);
 router.get("/", getTickets);
 router.get("/:id", getTicketById);
 router.put("/:id", updateTicket);
+
+// Update ticket status
+router.patch("/:id/status", updateTicketStatus);
+
 router.delete("/:id", deleteTicket);
 
 export default router;

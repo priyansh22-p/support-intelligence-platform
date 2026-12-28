@@ -115,6 +115,52 @@ export const updateTicket = async (req, res) => {
   }
 };
 
+
+// 6. Update Ticket Status
+export const updateTicketStatus = async (req, res) => {
+  try {
+    const { status } = req.body;
+
+    const allowedStatuses = ["Open", "In Progress", "Resolved"];
+
+    if (!allowedStatuses.includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid ticket status",
+      });
+    }
+
+    const ticket = await Ticket.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        createdBy: req.user._id,
+      },
+      { status },
+      { new: true, runValidators: true }
+    );
+
+    if (!ticket) {
+      return res.status(404).json({
+        success: false,
+        message: "Ticket not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Ticket status updated successfully",
+      ticket,
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+
 // 5. Delete Ticket
 export const deleteTicket = async (req, res) => {
   try {
