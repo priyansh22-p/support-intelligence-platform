@@ -87,3 +87,29 @@
     margin-bottom: 12px;
     font-size: 14px;
 }
+
+/* Ticket Status Badges */
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    width: fit-content;
+}
+
+.status-badge.open {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.status-badge.in-progress {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-badge.resolved {
+    background-color: #dcfce7;
+    color: #15803d;
+}

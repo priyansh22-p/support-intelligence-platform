@@ -1,4 +1,5 @@
 
+/* Navbar */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -6,6 +7,7 @@
     padding: 18px 40px;
     background-color: #ffffff;
     border-bottom: 1px solid #e2e8f0;
+    width: 100%;
 }
 
 .navbar h2 {
@@ -23,8 +25,39 @@
     text-decoration: none;
     color: #334155;
     font-weight: 500;
+    white-space: nowrap;
 }
 
 .navbar a:hover {
     color: #2563eb;
+}
+
+/* Mobile Navbar */
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px 18px;
+        gap: 14px;
+    }
+
+    .navbar h2 {
+        font-size: 22px;
+    }
+
+    .navbar-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .navbar-links a {
+        font-size: 13px;
+    }
+
+    .navbar-links button {
+        padding: 9px 14px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
 }

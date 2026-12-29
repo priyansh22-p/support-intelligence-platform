@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -30,16 +31,10 @@ const Dashboard = () => {
 
                 const data = await response.json();
 
-                console.log("JWT Token:", token);
-                console.log("API Status:", response.status);
-                console.log("API Response:", data);
-
-                console.log("Ticket Count:", data.count);
-                console.log("Tickets Array:", data.tickets);
-                console.log("Number of Tickets:", data.tickets?.length);
-
                 if (!response.ok) {
-                    throw new Error(data.message || "Failed to fetch tickets");
+                    throw new Error(
+                        data.message || "Failed to fetch tickets"
+                    );
                 }
 
                 setTickets(data.tickets || []);
@@ -56,10 +51,17 @@ const Dashboard = () => {
         }
     }, [token]);
 
+    // Dashboard Statistics
     const totalTickets = tickets.length;
+
     const openTickets = tickets.filter(
         (ticket) => ticket.status === "Open"
     ).length;
+
+    const inProgressTickets = tickets.filter(
+        (ticket) => ticket.status === "In Progress"
+    ).length;
+
     const resolvedTickets = tickets.filter(
         (ticket) => ticket.status === "Resolved"
     ).length;
@@ -82,17 +84,22 @@ const Dashboard = () => {
             {/* Ticket Statistics */}
             <div className="stats-container">
 
-                <div className="stat-card">
+                <div className="stat-card total-card">
                     <h3>Total Tickets</h3>
                     <p>{totalTickets}</p>
                 </div>
 
-                <div className="stat-card">
+                <div className="stat-card open-card">
                     <h3>Open Tickets</h3>
                     <p>{openTickets}</p>
                 </div>
 
-                <div className="stat-card">
+                <div className="stat-card progress-card">
+                    <h3>In Progress</h3>
+                    <p>{inProgressTickets}</p>
+                </div>
+
+                <div className="stat-card resolved-card">
                     <h3>Resolved Tickets</h3>
                     <p>{resolvedTickets}</p>
                 </div>
@@ -103,7 +110,7 @@ const Dashboard = () => {
             {loading ? (
                 <p>Loading tickets...</p>
             ) : error ? (
-                <p>{error}</p>
+                <p className="error-message">{error}</p>
             ) : (
                 <TicketList tickets={tickets} />
             )}

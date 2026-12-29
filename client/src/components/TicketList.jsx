@@ -30,7 +30,6 @@ const TicketList = ({ tickets }) => {
                 { status: newStatus }
             );
 
-            // Update ticket in frontend
             setTicketList((prevTickets) =>
                 prevTickets.map((ticket) =>
                     ticket._id === ticketId
@@ -135,8 +134,13 @@ const TicketList = ({ tickets }) => {
                                 Priority: {ticket.priority}
                             </span>
 
-                            <span>
-                                Status:
+                            {/* Current Status Badge */}
+                            <span
+                                className={`status-badge ${
+                                    ticket.status.toLowerCase().replace(" ", "-")
+                                }`}
+                            >
+                                {ticket.status}
                             </span>
 
                             {/* Status Dropdown */}
