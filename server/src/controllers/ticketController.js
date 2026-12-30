@@ -187,3 +187,79 @@ export const deleteTicket = async (req, res) => {
     });
   }
 };
+
+
+// 7. Add Comment to Ticket
+export const addComment = async (req, res) => {
+    try {
+        const { message } = req.body;
+
+        if (!message || !message.trim()) {
+            return res.status(400).json({
+                success: false,
+                message: "Comment message is required",
+            });
+        }
+
+        const ticket = await Ticket.findOne({
+            _id: req.params.id,
+            createdBy: req.user._id,
+        });
+
+        if (!ticket) {
+            return res.status(404).json({
+                success: false,
+                message: "Ticket not found",
+            });
+        }
+
+        ticket.comments.push({
+            message: message.trim(),
+            author: req.user._id,
+        });
+
+        await ticket.save();
+
+        res.status(201).json({
+            success: true,
+            message: "Comment added successfully",
+            ticket,
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message,
+        });
+    }
+};
+
+
+// 8. Get Ticket Comments
+export const getComments = async (req, res) => {
+    try {
+        const ticket = await Ticket.findOne({
+            _id: req.params.id,
+            createdBy: req.user._id,
+        }).populate("comments.author", "name email");
+
+        if (!ticket) {
+            return res.status(404).json({
+                success: false,
+                message: "Ticket not found",
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            comments: ticket.comments,
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message,
+        });
+    }
+};
+

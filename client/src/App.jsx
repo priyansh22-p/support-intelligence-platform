@@ -10,6 +10,7 @@ import Dashboard from "./pages/Dashboard";
 import CreateTicket from "./pages/CreateTicket";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import TicketDetails from "./pages/TicketDetails";
 
 function App() {
     return (
@@ -17,7 +18,6 @@ function App() {
             <BrowserRouter>
                 <Routes>
 
-                    {/* Default Route */}
                     <Route
                         path="/"
                         element={<Navigate to="/dashboard" replace />}
@@ -46,6 +46,12 @@ function App() {
                                 path="/create-ticket"
                                 element={<CreateTicket />}
                             />
+
+                            <Route
+                                path="/tickets/:id"
+                                element={<TicketDetails />}
+                            />
+
                         </Route>
                     </Route>
 

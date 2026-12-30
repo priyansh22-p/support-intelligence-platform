@@ -2,12 +2,14 @@
 import express from "express";
 
 import {
-  createTicket,
-  getTickets,
-  getTicketById,
-  updateTicket,
-  updateTicketStatus,
-  deleteTicket,
+    createTicket,
+    getTickets,
+    getTicketById,
+    updateTicket,
+    updateTicketStatus,
+    deleteTicket,
+    addComment,
+    getComments,
 } from "../controllers/ticketController.js";
 
 import protect from "../middleware/authMiddleware.js";
@@ -27,5 +29,9 @@ router.put("/:id", updateTicket);
 router.patch("/:id/status", updateTicketStatus);
 
 router.delete("/:id", deleteTicket);
+
+// Comment routes
+router.post("/:id/comments", addComment);
+router.get("/:id/comments", getComments);
 
 export default router;

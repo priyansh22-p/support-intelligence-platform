@@ -1,9 +1,12 @@
 
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import API from "../services/api";
 import "./TicketList.css";
 
 const TicketList = ({ tickets }) => {
+
+    const navigate = useNavigate();
 
     const [search, setSearch] = useState("");
     const [statusFilter, setStatusFilter] = useState("All");
@@ -13,14 +16,12 @@ const TicketList = ({ tickets }) => {
     const [updatingId, setUpdatingId] = useState(null);
     const [error, setError] = useState("");
 
-    // Sync tickets received from Dashboard
     useEffect(() => {
         setTicketList(tickets);
     }, [tickets]);
 
     // Update ticket status
     const handleStatusChange = async (ticketId, newStatus) => {
-
         try {
             setUpdatingId(ticketId);
             setError("");
@@ -74,7 +75,6 @@ const TicketList = ({ tickets }) => {
 
             <h2>Recent Tickets</h2>
 
-            {/* Search */}
             <input
                 type="text"
                 placeholder="Search tickets..."
@@ -82,7 +82,6 @@ const TicketList = ({ tickets }) => {
                 onChange={(e) => setSearch(e.target.value)}
             />
 
-            {/* Filters */}
             <div className="ticket-filters">
 
                 <select
@@ -107,12 +106,10 @@ const TicketList = ({ tickets }) => {
 
             </div>
 
-            {/* Error Message */}
             {error && (
                 <p className="ticket-error">{error}</p>
             )}
 
-            {/* Ticket List */}
             {filteredTickets.length === 0 ? (
                 <p>No matching tickets found.</p>
             ) : (
@@ -134,7 +131,6 @@ const TicketList = ({ tickets }) => {
                                 Priority: {ticket.priority}
                             </span>
 
-                            {/* Current Status Badge */}
                             <span
                                 className={`status-badge ${
                                     ticket.status.toLowerCase().replace(" ", "-")
@@ -143,7 +139,6 @@ const TicketList = ({ tickets }) => {
                                 {ticket.status}
                             </span>
 
-                            {/* Status Dropdown */}
                             <select
                                 value={ticket.status}
                                 disabled={updatingId === ticket._id}
@@ -166,6 +161,15 @@ const TicketList = ({ tickets }) => {
                             {updatingId === ticket._id && (
                                 <span>Updating...</span>
                             )}
+
+                            {/* View Ticket Details */}
+                            <button
+                                onClick={() =>
+                                    navigate(`/tickets/${ticket._id}`)
+                                }
+                            >
+                                View Details
+                            </button>
 
                         </div>
 
