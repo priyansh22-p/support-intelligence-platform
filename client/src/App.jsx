@@ -1,5 +1,11 @@
 
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate,
+    Outlet
+} from "react-router-dom";
 
 import { AuthProvider } from "./context/AuthContext";
 
@@ -41,6 +47,7 @@ function App() {
                             }
                         >
 
+                            {/* Common User Routes */}
                             <Route
                                 path="/dashboard"
                                 element={<Dashboard />}
@@ -61,9 +68,39 @@ function App() {
                                 element={<EditTicket />}
                             />
 
+                            {/* Admin Only Routes */}
+                            <Route
+                                element={
+                                    <ProtectedRoute
+                                        allowedRoles={["admin"]}
+                                    />
+                                }
+                            >
+                                <Route
+                                    path="/admin/dashboard"
+                                    element={
+                                        <div style={{ padding: "30px" }}>
+                                            <h1>Admin Dashboard</h1>
+                                            <p>
+                                                Welcome, Administrator!
+                                            </p>
+                                            <p>
+                                                Admin access verified successfully.
+                                            </p>
+                                        </div>
+                                    }
+                                />
+                            </Route>
+
                         </Route>
 
                     </Route>
+
+                    {/* Unknown Routes */}
+                    <Route
+                        path="*"
+                        element={<Navigate to="/dashboard" replace />}
+                    />
 
                 </Routes>
             </BrowserRouter>

@@ -4,7 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import "./Navbar.css";
 
 const Navbar = () => {
-    const { logout, token } = useAuth();
+    const { logout, token, user  } = useAuth();
     const navigate = useNavigate();
 
     const handleLogout = () => {
@@ -15,6 +15,12 @@ const Navbar = () => {
     return (
         <nav className="navbar">
             <h2>Support Intelligence</h2>
+            
+            {user && (
+    <span>
+        {user.name} | Role: {user.role}
+    </span>
+)}
 
             {token && (
                 <div className="navbar-links">
