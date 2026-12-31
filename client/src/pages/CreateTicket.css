@@ -33,3 +33,19 @@
         padding: 20px;
     }
 }
+
+.create-ticket-container .cancel-edit-button {
+    background: #64748b;
+    color: white;
+    margin-top: 10px;
+}
+
+.create-ticket-container .cancel-edit-button:hover {
+    background: #475569;
+}
+
+.create-ticket-container button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+

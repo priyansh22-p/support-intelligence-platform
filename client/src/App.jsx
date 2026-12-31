@@ -11,6 +11,7 @@ import CreateTicket from "./pages/CreateTicket";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import TicketDetails from "./pages/TicketDetails";
+import EditTicket from "./pages/EditTicket";
 
 function App() {
     return (
@@ -29,6 +30,8 @@ function App() {
 
                     {/* Protected Routes */}
                     <Route element={<ProtectedRoute />}>
+
+                        {/* Shared Navbar Layout */}
                         <Route
                             element={
                                 <>
@@ -37,6 +40,7 @@ function App() {
                                 </>
                             }
                         >
+
                             <Route
                                 path="/dashboard"
                                 element={<Dashboard />}
@@ -52,7 +56,13 @@ function App() {
                                 element={<TicketDetails />}
                             />
 
+                            <Route
+                                path="/tickets/:id/edit"
+                                element={<EditTicket />}
+                            />
+
                         </Route>
+
                     </Route>
 
                 </Routes>
